@@ -1,0 +1,5 @@
+CREATE TABLE IF NOT EXISTS alimento (
+    id            BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    nome          VARCHAR(100) NOT NULL,
+    kcal_por_100g NUMERIC(6,2) NOT NULL CHECK (kcal_por_100g >= 0)
+);
