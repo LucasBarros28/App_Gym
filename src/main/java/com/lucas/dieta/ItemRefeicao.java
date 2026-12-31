@@ -19,7 +19,7 @@ public class ItemRefeicao {
     @NotNull
     private Long alimentoId;
 
-    @NotNull @Positive @Digits(integer = 4, fraction = 2)
+    @NotNull @Positive @Digits(integer = 5, fraction = 2)
     @Column(name = "gramas")
     private BigDecimal gramas;
 
