@@ -34,19 +34,19 @@ public class ItemRefeicao {
         this.id = id;
     }
 
-    public Long getRefeicao_Id() {
+    public Long getRefeicaoId() {
         return refeicaoId;
     }
 
-    public void setRefeicao_Id(Long refeicaoId) {
+    public void setRefeicaoId(Long refeicaoId) {
         this.refeicaoId = refeicaoId;
     }
 
-    public Long getAlimento_Id() {
+    public Long getAlimentoId() {
         return alimentoId;
     }
 
-    public void setAlimento_Id(Long alimentoId) {
+    public void setAlimentoId(Long alimentoId) {
         this.alimentoId = alimentoId;
     }
 
