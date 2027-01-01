@@ -17,32 +17,46 @@ async function carregarAlimentos() {
     }
 }
 const form = document.getElementById("form-alimento");
+const mensagem = document.getElementById("mensagem");
+
 
 form.addEventListener("submit", async (evento) => {
     evento.preventDefault();
-    const nome = document.getElementById("nome").value;
 
-    const calorias = document.getElementById("calorias").value;
-    const alimento = {
-        nome: nome,
-        kcalPor100g: Number(calorias)
+    mensagem.textContent = "";
+
+    try {
+        const nome = document.getElementById("nome").value;
+
+        const calorias = document.getElementById("calorias").value;
+        const alimento = {
+            nome: nome,
+            kcalPor100g: Number(calorias)
+        }
+        const resposta = await fetch("/alimentos", {
+            method: "POST",
+
+            headers: {
+                "Content-Type": "application/json"
+            },
+
+            body: JSON.stringify(alimento)
+        });
+        if (resposta.ok) {
+
+            form.reset();
+
+            await carregarAlimentos();
+
+        }else{
+            mensagem.textContent = `Erro ao cadastrar: ${resposta.status}`;
+        }
+
+    } catch (error) {
+        mensagem.textContent = "Não foi possível conectar ao servidor.";
     }
-    const resposta = await fetch("/alimentos", {
-        method: "POST",
 
-        headers: {
-            "Content-Type": "application/json"
-        },
-
-        body: JSON.stringify(alimento)
-    });
-    if (resposta.ok) {
-
-        form.reset();
-
-        carregarAlimentos();
-
-    }
 });
+
 
 carregarAlimentos();
